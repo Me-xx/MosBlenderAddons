@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "wrl_generator"
+version = "1.0.0"
+name = "wrl Generator"
+tagline = "export wrl"
+maintainer = "Moritz"
+type = "add-on"
+
+blender_version_min = "4.5.0"
+license = ["SPDX:MIT"]
+
+[permissions]
+files = "Export WRL files"

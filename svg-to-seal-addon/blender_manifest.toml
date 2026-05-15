@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "svg_seal_generator"
+version = "1.0.1"
+name = "SVG Seal Generator"
+tagline = "Import SVG, validate, extrude, clean mesh"
+maintainer = "Moritz"
+type = "add-on"
+
+blender_version_min = "5.1.0"
+license = ["SPDX:MIT"]
+
+[permissions]
+files = "Import SVG files"
