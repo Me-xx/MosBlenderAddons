@@ -1,0 +1,49 @@
+name: Mo's Continue Config
+version: 1.0.0
+schema: v1
+
+models:
+  - name: qwen-coder
+    uses: ollama/qwen2.5-coder:7b
+
+  - name: qwen-writer
+    uses: ollama/qwen2.5:7b
+
+  - name: llama3
+    uses: ollama/llama3:8b
+
+  - name: deepseek-r1-small
+    uses: ollama/deepseek-r1:1.5b
+
+  - name: deepseek-r1-logic
+    uses: ollama/deepseek-r1-logic:latest
+
+  - name: phi4
+    uses: ollama/phi4:latest
+
+defaultModel: qwen-coder
+
+mcpServers:
+  - name: blender
+    command: uvx
+    args: ["blender-mcp"]
+    type: stdio
+
+tools:
+  - name: blender_script
+    description: Execute Python code inside Blender
+    command: blender
+    args:
+      - "--background"
+      - "--python-expr"
+      - "{{code}}"
+
+chains:
+  - name: build_siegel
+    description: Import SVG, extrude, shrinkwrap, solidify, remesh, export STL
+    steps:
+      - tool: blender_script
+        input:
+          code: |
+            import bpy
+            exec(open('build_siegel.py').read())
